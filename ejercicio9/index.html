@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Par o Impar</title>
+</head>
+<body>
+	<script>
+		// Devuelve true si n es par, false si es impar. Sin condicionales.
+		const isEven = n => Math.abs(n) % 2 === 0;
+
+		const numero = 55;
+		const resultado = isEven(numero);
+
+		document.body.innerHTML = `numero: ${numero}<br>¿Es par? : ${resultado}`;
+		console.log(`numero: ${numero} - ¿Es par?: ${resultado}`);
+	</script>
+</body>
+</html>
+

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Intercambiar X e Y</title>
+		<style>
+			body { font-family: Arial, Helvetica, sans-serif; padding: 24px; }
+			label { display:block; margin-top:8px; }
+			input[type="number"] { width:120px; padding:6px; }
+			button { margin-top:12px; padding:8px 12px; }
+			#resultado { margin-top:16px; font-weight:600; }
+		</style>
+	</head>
+	<body>
+		<h1>Intercambiar variables X e Y</h1>
+		<p>Introduce dos enteros en las variables <strong>X</strong> y <strong>Y</strong>, pulsa <em>Intercambiar</em> y se mostrarán sus valores intercambiados.</p>
+
+		<label for="x">X:</label>
+		<input id="x" type="number" value="0" />
+
+		<label for="y">Y:</label>
+		<input id="y" type="number" value="0" />
+
+		<div>
+			<button id="swapBtn">Intercambiar</button>
+			<button id="resetBtn" type="button">Restablecer</button>
+		</div>
+
+		<div id="resultado"></div>
+
+		<script>
+			const xInput = document.getElementById('x');
+			const yInput = document.getElementById('y');
+			const swapBtn = document.getElementById('swapBtn');
+			const resetBtn = document.getElementById('resetBtn');
+			const resultado = document.getElementById('resultado');
+
+			function mostrarValores(msg) {
+				resultado.textContent = msg + ' — X = ' + xInput.value + ', Y = ' + yInput.value;
+			}
+
+			swapBtn.addEventListener('click', () => {
+				const xVal = parseInt(xInput.value, 10);
+				const yVal = parseInt(yInput.value, 10);
+
+				if (Number.isNaN(xVal) || Number.isNaN(yVal)) {
+					resultado.textContent = 'Por favor, introduce valores enteros válidos para X y Y.';
+					return;
+				}
+
+				// Intercambio usando variable temporal
+				let temp = xInput.value;
+				xInput.value = yInput.value;
+				yInput.value = temp;
+
+				mostrarValores('Valores intercambiados');
+			});
+
+			resetBtn.addEventListener('click', () => {
+				xInput.value = 0;
+				yInput.value = 0;
+				resultado.textContent = '';
+			});
+
+			// Mostrar valores iniciales
+			mostrarValores('Valores iniciales');
+		</script>
+	</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Conversor km/h a millas/h</title>
+	<style>
+		body{font-family:system-ui,Segoe UI,Arial;max-width:640px;margin:40px auto;padding:0 16px}
+		label,input,button{font-size:1rem}
+		.row{display:flex;gap:8px;align-items:center}
+		output{font-weight:600;margin-left:8px}
+	</style>
+</head>
+<body>
+	<h1>Convertir km/h a millas/h</h1>
+	<p>Nota: 1 milla = 1600 metros (según el enunciado).</p>
+
+	<div class="row">
+		<label for="kmh">Velocidad (km/h):</label>
+		<input id="kmh" type="number" step="any" min="0" placeholder="Ej: 120">
+		<button id="convert">Convertir</button>
+	</div>
+
+	<p>Resultado: <output id="result">—</output></p>
+
+	<script>
+		// Conversión: 1 km = 1000 m; 1 milla = 1600 m
+		// mph = kmh * (1000 / 1600) = kmh * 0.625
+		const kmInput = document.getElementById('kmh');
+		const btn = document.getElementById('convert');
+		const out = document.getElementById('result');
+
+		function convertir(){
+			const kmh = parseFloat(kmInput.value);
+			if (!isFinite(kmh)) { out.textContent = 'Introduce un número válido.'; return; }
+			const mph = kmh * (1000 / 1600);
+			out.textContent = mph.toFixed(2) + ' millas/h';
+		}
+
+		btn.addEventListener('click', convertir);
+		kmInput.addEventListener('keydown', (e)=>{ if(e.key==='Enter') convertir(); });
+	</script>
+</body>
+</html>

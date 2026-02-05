@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>¿El cuadrado termina igual?</title>
+	<style>
+		body{font-family:Arial,system-ui;max-width:640px;margin:40px auto;padding:0 16px}
+		input,button{font-size:1rem;padding:8px}
+		.row{display:flex;gap:8px;align-items:center}
+		.result{margin-top:16px;font-weight:600}
+		.hint{color:#555;margin-top:8px}
+	</style>
+</head>
+<body>
+	<h1>¿El cuadrado termina en el mismo dígito?</h1>
+	<p>Introduce un entero positivo <strong>X</strong> y pulsa comprobar.</p>
+
+	<div class="row">
+		<input id="x" type="text" placeholder="Ej: 5, 12345" aria-label="Número X">
+		<button id="check">Comprobar</button>
+	</div>
+
+	<div class="result" id="result" aria-live="polite"></div>
+	<div class="hint">Observación: para dígitos finales, los dígitos que siempre cumplen son 0, 1, 5 y 6.</div>
+
+	<script>
+		const elX = document.getElementById('x');
+		const btn = document.getElementById('check');
+		const out = document.getElementById('result');
+
+		function show(msg, ok){
+			out.textContent = msg;
+			out.style.color = ok ? 'green' : 'crimson';
+		}
+
+		function checkValue(){
+			const s = elX.value.trim();
+			if(s === ''){ show('Introduce un número entero positivo.', false); return; }
+			if(!/^\d+$/.test(s)) { show('Valor inválido: usa sólo dígitos (enteros positivos).', false); return; }
+
+			try{
+				const x = BigInt(s);
+				const last = x % 10n;
+				const sqLast = (x * x) % 10n;
+				const ok = last === sqLast;
+				const sq = x * x;
+				if(ok){
+					show(`Sí — ${x}² = ${sq} termina en ${last}.`, true);
+				} else {
+					show(`No — ${x}² = ${sq} termina en ${sqLast}, distinto de ${last}.`, false);
+				}
+			} catch(e){
+				show('Número demasiado grande o error: ' + e.message, false);
+			}
+		}
+
+		btn.addEventListener('click', checkValue);
+		elX.addEventListener('keydown', e => { if(e.key === 'Enter') checkValue(); });
+	</script>
+</body>
+</html>
+

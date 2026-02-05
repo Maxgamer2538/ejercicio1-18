@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Edades - Suma, Promedio, Máx y Mín</title>
+	<style>
+		body{font-family:Arial,Helvetica,sans-serif;max-width:600px;margin:40px auto;padding:0 16px}
+		label{display:block;margin:8px 0}
+		input[type=number]{width:100px}
+		#result{margin-top:16px;padding:10px;border-radius:6px;background:#f5f5f5}
+		button{margin-top:8px;padding:8px 12px}
+	</style>
+</head>
+<body>
+	<h1>Edades de tres niños</h1>
+	<form id="edadForm" onsubmit="return false;">
+		<label>Edad 1: <input type="number" id="e1" min="0" required></label>
+		<label>Edad 2: <input type="number" id="e2" min="0" required></label>
+		<label>Edad 3: <input type="number" id="e3" min="0" required></label>
+		<button id="calc">Calcular</button>
+	</form>
+
+	<div id="result" aria-live="polite"></div>
+
+	<script>
+		document.getElementById('calc').addEventListener('click', function(){
+			const a = Number(document.getElementById('e1').value);
+			const b = Number(document.getElementById('e2').value);
+			const c = Number(document.getElementById('e3').value);
+
+			if ([a,b,c].some(v => Number.isNaN(v))) {
+				document.getElementById('result').textContent = 'Introduce tres edades válidas.';
+				return;
+			}
+			if ([a,b,c].some(v => v < 0)) {
+				document.getElementById('result').textContent = 'Las edades no pueden ser negativas.';
+				return;
+			}
+
+			const suma = a + b + c;
+			const promedio = suma / 3;
+			const maxima = Math.max(a,b,c);
+			const minima = Math.min(a,b,c);
+
+			document.getElementById('result').innerHTML =
+				'<p><strong>Suma:</strong> ' + suma + '</p>' +
+				'<p><strong>Promedio:</strong> ' + promedio.toFixed(2) + '</p>' +
+				'<p><strong>Máxima:</strong> ' + maxima + '</p>' +
+				'<p><strong>Mínima:</strong> ' + minima + '</p>';
+		});
+	</script>
+</body>
+</html>
+

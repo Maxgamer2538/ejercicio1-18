@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Palíndromos 1–20000</title>
+	<style>
+		body{font-family:Segoe UI,Arial,Helvetica,sans-serif;margin:20px}
+		button{padding:8px 12px}
+		#output{width:100%;height:300px;margin-top:10px;font-family:monospace}
+	</style>
+</head>
+<body>
+	<h1>Generador de palíndromos (1–20,000)</h1>
+	<p>Haz clic para generar todos los números palíndromos entre 1 y 20,000.</p>
+	<button id="run">Generar palíndromos</button>
+	<span id="count" style="margin-left:12px"></span>
+	<textarea id="output" readonly placeholder="Aquí aparecerán los palíndromos..."></textarea>
+
+	<script>
+		function isPalindrome(n){
+			const s = String(n);
+			return s === s.split('').reverse().join('');
+		}
+
+		function generatePalindromes(max){
+			const res = [];
+			for(let i=1;i<=max;i++){
+				if(isPalindrome(i)) res.push(i);
+			}
+			return res;
+		}
+
+		document.getElementById('run').addEventListener('click', ()=>{
+			const pal = generatePalindromes(20000);
+			document.getElementById('count').textContent = `Total: ${pal.length}`;
+			document.getElementById('output').value = pal.join('\n');
+		});
+	</script>
+</body>
+</html>
+

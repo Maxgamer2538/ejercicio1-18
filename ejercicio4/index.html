@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<title>Consumo de combustible (l/km)</title>
+		<style>
+			body{font-family:Segoe UI,Arial,Helvetica,sans-serif;max-width:640px;margin:48px auto;padding:0 16px}
+			label{display:block;margin:8px 0}
+			input{width:140px;padding:6px;margin-left:8px}
+			button{margin-top:12px;padding:8px 12px}
+			#resultado{margin-top:16px;font-weight:600}
+			.error{color:#b00020}
+		</style>
+	</head>
+	<body>
+		<h1>Calculadora consumo (l/km)</h1>
+		<p>Introduce los litros consumidos y los kilómetros recorridos. Ejemplo: litros 20, kilómetros 80 → 20/80 = 0.25 l/km.</p>
+
+		<label>Num de litros:
+			<input id="litros" type="number" step="any" min="0" placeholder="20" />
+		</label>
+
+		<label>Num de kilómetros:
+			<input id="kms" type="number" step="any" min="0" placeholder="80" />
+		</label>
+
+		<button id="calcular">Calcular consumo</button>
+
+		<p id="resultado" aria-live="polite"></p>
+
+		<script>
+			function mostrar(msg, isError){
+				const out = document.getElementById('resultado');
+				out.textContent = msg;
+				out.className = isError ? 'error' : '';
+			}
+
+			function calcular(){
+				const litros = parseFloat(document.getElementById('litros').value);
+				const kms = parseFloat(document.getElementById('kms').value);
+
+				if (Number.isNaN(litros) || Number.isNaN(kms)){
+					mostrar('Por favor introduce números válidos para litros y kilómetros.', true);
+					return;
+				}
+				if (kms === 0){
+					mostrar('El número de kilómetros no puede ser 0.', true);
+					return;
+				}
+				const consumo = litros / kms;
+				const consumoFmt = (Math.round(consumo * 10000) / 10000).toString();
+				mostrar(`Has consumido ${consumoFmt} l/km // ${litros}/${kms}`, false);
+			}
+
+			document.getElementById('calcular').addEventListener('click', calcular);
+			['litros','kms'].forEach(id => {
+				document.getElementById(id).addEventListener('keydown', e => {
+					if (e.key === 'Enter') calcular();
+				});
+			});
+		</script>
+	</body>
+</html>
+

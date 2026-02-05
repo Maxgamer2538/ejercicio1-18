@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Calculadora tortilla de papas</title>
+	<style>
+		body{font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial;max-width:640px;margin:32px auto;padding:0 16px}
+		label,input,button{font-size:1rem}
+		.resultado{margin-top:16px;padding:12px;border:1px solid #ddd;border-radius:6px;background:#fafafa}
+	</style>
+</head>
+<body>
+	<h1>Calculadora de ingredientes - Tortilla de papas</h1>
+
+	<label for="comensales">Número de comensales:</label>
+	<input id="comensales" type="number" step="0.1" min="0" value="1" />
+	<button id="calcular">Calcular</button>
+
+	<div class="resultado" id="salida" aria-live="polite"></div>
+
+	<script>
+		// 200 g de papas por persona. Por cada kg: 5 huevos y 300 g de cebolla.
+		function calcularIngredientes(personas){
+			personas = Number(personas) || 0;
+			const gramosPapas = 200 * personas;
+			// Calcular kilos necesarios redondeando hacia arriba; 0 personas -> 0 kg
+			const kilos = gramosPapas === 0 ? 0 : Math.ceil(gramosPapas / 1000);
+			const huevos = kilos * 5;
+			const cebollaGr = kilos * 300;
+			return { personas, gramosPapas, kilos, huevos, cebollaGr };
+		}
+
+		function mostrar(){
+			const input = document.getElementById('comensales');
+			const salida = document.getElementById('salida');
+			const val = parseFloat(input.value);
+			const r = calcularIngredientes(val);
+
+			if (r.personas === 0) {
+				salida.innerHTML = '<strong>No hay comensales. No se necesitan ingredientes.</strong>';
+				return;
+			}
+
+			salida.innerHTML = `Se necesitan:<br>
+				<strong>${r.kilos} kg</strong> de papas (equivalente a ${r.gramosPapas} g solicitados)<br>
+				<strong>${r.huevos}</strong> huevos<br>
+				<strong>${r.cebollaGr} g</strong> de cebolla`;
+		}
+
+		document.getElementById('calcular').addEventListener('click', mostrar);
+		// Permitir cálculo al presionar Enter en el input
+		document.getElementById('comensales').addEventListener('keydown', function(e){ if(e.key === 'Enter') mostrar(); });
+
+		// Ejemplo automático con 0.5 comensales cuando se carga la página (para validar ejemplo)
+		window.addEventListener('load', ()=>{
+			document.getElementById('comensales').value = '0.5';
+			mostrar();
+		});
+	</script>
+</body>
+</html>
+

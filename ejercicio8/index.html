@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Intercambiar variables</title>
+	<style>
+		body{font-family:system-ui,Segoe UI,Roboto,Arial;margin:2rem}
+		button{padding:.5rem 1rem;font-size:1rem}
+	</style>
+</head>
+<body>
+	<h1>Intercambiar dos variables (sin arrays ni asignación múltiple)</h1>
+	<p id="antes"></p>
+	<p id="despues"></p>
+	<button id="btn">Intercambiar</button>
+
+	<script>
+		var varUno = 10;
+		var varDos = 30;
+
+		function mostrarEstado() {
+			document.getElementById('antes').textContent = 'Antes: varUno vale ' + varUno + ', varDos vale ' + varDos;
+		}
+
+		function intercambiar() {
+			var temp = varUno;
+			varUno = varDos;
+			varDos = temp;
+			document.getElementById('despues').textContent = 'Al final: varUno vale ' + varUno + ', varDos vale ' + varDos;
+		}
+
+		document.getElementById('btn').addEventListener('click', intercambiar);
+		window.addEventListener('load', mostrarEstado);
+	</script>
+</body>
+</html>
+

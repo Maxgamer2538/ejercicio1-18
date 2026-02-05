@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Convertir negativo a positivo</title>
+	<style>
+		body{font-family:Segoe UI,Arial,Helvetica,sans-serif;margin:2rem}
+		label,input,button{font-size:1rem}
+		input{width:8rem;margin-right:.5rem}
+		#result{margin-top:1rem;font-weight:600}
+	</style>
+</head>
+<body>
+	<h1>Convertir entero negativo a positivo</h1>
+	<p>Introduce un entero (negativo) y pulsa <strong>Convertir</strong>.</p>
+	<label for="num">Entero:</label>
+	<input id="num" type="number" step="1" value="-5" aria-label="Número entero">
+	<button id="convert">Convertir</button>
+
+	<p id="result" aria-live="polite"></p>
+
+	<script>
+		const btn = document.getElementById('convert');
+		const input = document.getElementById('num');
+		const out = document.getElementById('result');
+
+		btn.addEventListener('click', () => {
+			const value = input.value;
+			const n = parseInt(value, 10);
+			if (Number.isNaN(n)) {
+				out.textContent = 'Por favor ingresa un entero válido.';
+				return;
+			}
+			const positive = Math.abs(n);
+			out.textContent = 'Resultado: ' + positive;
+		});
+	</script>
+</body>
+</html>
+

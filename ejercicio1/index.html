@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Calculadora de Total (IVA)</title>
+	<style>
+		body{font-family:Segoe UI,Arial,sans-serif;padding:20px}
+		.card{max-width:420px;margin:0 auto;padding:16px;border:1px solid #ddd;border-radius:8px}
+		.row{margin:8px 0}
+		.result{font-weight:700;margin-top:12px}
+	</style>
+</head>
+<body>
+	<div class="card">
+		<h2>Calculadora de total con IVA</h2>
+		<div class="row">Precio: <span id="precio">200</span> bs</div>
+		<div class="row">IVA: <span id="iva">16</span>%</div>
+		<div class="row result">Total a pagar: <span id="total"></span> bs</div>
+	</div>
+
+	<script>
+		// Datos iniciales
+		const precio = 200;
+		const iva = 16; // porcentaje
+
+		// Cálculo: total = precio + (precio * iva) / 100
+		const total = precio + (precio * iva) / 100;
+
+		// Mostrar en la página
+		document.getElementById('precio').textContent = precio;
+		document.getElementById('iva').textContent = iva;
+		document.getElementById('total').textContent = total;
+
+		// También escribir resultado en consola
+		console.log('Precio:', precio, 'bs');
+		console.log('IVA:', iva + '%');
+		console.log('Total a pagar:', total, 'bs');
+	</script>
+</body>
+</html>

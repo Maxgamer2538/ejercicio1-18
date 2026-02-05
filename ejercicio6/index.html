@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Decenas y Unidades</title>
+</head>
+<body>
+	<h1>Decenas y Unidades</h1>
+	<pre id="output"></pre>
+	<script>
+	(function(){
+		var s = prompt("Introduce un número de dos dígitos (por ejemplo 45):");
+		if (s === null) {
+			document.getElementById('output').textContent = "Operación cancelada.";
+			return;
+		}
+		s = s.trim();
+		var n = Number(s);
+		if (!Number.isInteger(n) || n < 10 || n > 99) {
+			document.getElementById('output').textContent = "Entrada no válida. Introduce un entero de dos dígitos (10-99).";
+			return;
+		}
+		var decenas = Math.floor(n / 10);
+		var unidades = n % 10;
+		var resultado = "Unidades: " + unidades + "\nDecenas: " + decenas;
+		document.getElementById('output').textContent = resultado;
+		alert(resultado);
+	})();
+	</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Evaluador de Calificaciones</title>
+	<style>
+		body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;margin:24px}
+		input[type=number]{width:80px}
+		#resultado{margin-top:12px;font-size:1.1rem}
+	</style>
+</head>
+<body>
+	<h1>Evaluador de Calificaciones</h1>
+	<label>Nota (0-100): <input id="nota" type="number" min="0" max="100" step="1"></label>
+	<button id="btn">Evaluar</button>
+	<div id="resultado" aria-live="polite"></div>
+
+	<script>
+		const btn = document.getElementById('btn');
+		const out = document.getElementById('resultado');
+
+		btn.addEventListener('click', () => {
+			const raw = document.getElementById('nota').value;
+			const n = Number(raw);
+
+			if (raw === '' || Number.isNaN(n) || n < 0 || n > 100) {
+				out.textContent = 'Por favor introduce un número entre 0 y 100.';
+				out.style.color = 'crimson';
+				return;
+			}
+
+			let mensaje = '';
+			if (n < 60) mensaje = 'Reprobado';
+			else if (n <= 89) mensaje = 'Aprobado';
+			else mensaje = 'Excelente';
+
+			let html = '<p>' + mensaje + '</p>';
+			if (n === 100) html += '<p><strong>¡Puntaje Perfecto!</strong></p>';
+
+			out.innerHTML = html;
+			out.style.color = 'black';
+		});
+	</script>
+</body>
+</html>

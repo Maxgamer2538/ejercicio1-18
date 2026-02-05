@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Convertidor a segundos</title>
+	<style>
+		body{font-family:Arial,Helvetica,sans-serif;max-width:640px;margin:40px auto;padding:0 16px}
+		label{display:block;margin:8px 0}
+		input{width:80px;padding:4px;margin-left:8px}
+		button{margin-top:8px;padding:6px 12px}
+		p{margin:8px 0;font-weight:600}
+	</style>
+</head>
+<body>
+	<h1>Convertir horas y minutos a segundos</h1>
+
+	<label>Horas: <input id="hours" type="number" min="0" value="2"></label>
+	<label>Minutos: <input id="minutes" type="number" min="0" value="30"></label>
+	<button id="convert">Calcular</button>
+
+	<p id="formula" aria-live="polite"></p>
+	<p id="result" aria-live="polite"></p>
+
+	<script>
+		const h = document.getElementById('hours');
+		const m = document.getElementById('minutes');
+		const btn = document.getElementById('convert');
+		const formula = document.getElementById('formula');
+		const result = document.getElementById('result');
+
+		function calcular(){
+			const H = Math.max(0, Number(h.value) || 0);
+			const M = Math.max(0, Number(m.value) || 0);
+			const segundos = H*3600 + M*60;
+			formula.textContent = `${H}*60*60 + ${M}*60 = ${H*60*60 + M*60}`;
+			result.textContent = `Resultado: ${segundos} segundos`;
+		}
+
+		btn.addEventListener('click', calcular);
+		// Calcular con los valores por defecto al cargar
+		calcular();
+	</script>
+</body>
+</html>

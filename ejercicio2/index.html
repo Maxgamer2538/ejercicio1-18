@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Área y Perímetro del Cuadrado</title>
+</head>
+<body>
+	<h1>Cuadrado</h1>
+	<p>Lado: <span id="lado">40</span></p>
+	<p>Área: <span id="area"></span></p>
+	<p>Perímetro: <span id="perimetro"></span></p>
+	<script>
+		const lado = 40;
+		const area = lado * lado;
+		const perimetro = 4 * lado;
+		document.getElementById('area').textContent = area;
+		document.getElementById('perimetro').textContent = perimetro;
+	</script>
+</body>
+</html>
